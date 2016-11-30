@@ -10,7 +10,7 @@ In the DatabaseSchemaReader, you can load the schemas of both database as normal
 var devSchema = new DatabaseReader(connectionStringToDev, providername).ReadAll();
 var tstSchema = new DatabaseReader(connectionStringToTest, providername).ReadAll();
 ```
-Then use the CompareSchemas tool.
+Then use the CompareSchemas tool. See [[Database Comparisons]]
 ```c#
 var comparison = new CompareSchemas(tstSchema, devSchema);
 var script = comparison.Execute();
