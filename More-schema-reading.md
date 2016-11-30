@@ -35,6 +35,20 @@ dbReader.ReaderProgress += (object sender, ReaderEventArgs e) =>
 	}
 };
 ```
+## Excluding and including
+
+When you read a large database, you can exclude certain elements. The standard filter is a list of names, but you can substitute the built-in PrefixFilter, or your own class inheriting from Filter or IFilter.
+```c#
+//we don't want _MigrationHistory table
+dbReader.Exclusions.TableFilter.FilterExclusions.Add("_MigrationHistory");
+//remove the spCreateDiagram system sprocs
+dbReader.Exclusions.StoredProcedureFilter = new PrefixFilter("sp");
+```
+
+There is also a built-in InclusionFilter, which inverts the logic: it includes only the names you specify.
+```c#
+dbReader.Exclusions.TableFilter = new InclusionFilter {FilterExclusions = {"Categories", "Products" } };
+```
 
 ## Reading only tables and views
 
