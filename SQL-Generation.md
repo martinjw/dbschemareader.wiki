@@ -88,6 +88,8 @@ The DatabaseSchemaReader may miss some advanced information about the table defi
 
 ## Migrations
 
+See [[Database Migrations]]
+
 The SqlGen.DdlGeneratorFactory can also generate common operations such as adding, changing or dropping tables or columns.
 
 You don't have to read the database- simply create the schema model in memory, and the MigrationGenerator will create the SQL.
