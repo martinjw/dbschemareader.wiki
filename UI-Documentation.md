@@ -7,7 +7,7 @@ DatabaseViewer.exe is a very simple Windows Form.
 * Select database provider from dropdown (e.g. System.Data.SqlClient). All the providers installed on your system are shown. 
 * Enter a connection string. Right click for a menu of sample connection strings for many databases.
 * Enter database schema (owner for Oracle). For many databases this is optional, but you should enter it for Oracle or it will read the Oracle system schema, which is very slow.
-* Click ìRead Schemaî button.
+* Click ‚ÄúRead Schema‚Äù button.
 
 The treeview shows the database schema (tables, views, stored procedures, functions, users). Not all the information is displayed.
 
@@ -15,32 +15,32 @@ The treeview shows the database schema (tables, views, stored procedures, functi
 
 On many of the database items shown in the tree you can right click for a scripting menu. In each case the script is copied to the windows clipboard. Simply paste into your database script tool (or Notepad).
 
-!(images/treeviewmenu.png)
-!(images/generatedsql.png)
+![Right click](images/treeviewmenu.png)
+![Generated SQL](images/generatedsql.png)
  
 
 ## Code Generation
 
-For code generation, click ìCode genî gears icon
+For code generation, click ‚ÄúCode gen‚Äù gears icon
 
-!(images/codegenoption.png)
-!(images/codegen.png)
+![Code Gen button](images/codegenoption.png)
+![Code Generation screen](images/codegen.png)
 
 * Enter file path to write the files to (directory must exist, folder picker available)
 * Select what you want to generate:
   * C# code (classes, mapping etc.- see below)
-  * Table DDL (ìCREATE TABLEî statements plus create constraints)
+  * Table DDL (‚ÄúCREATE TABLE‚Äù statements plus create constraints)
   * SQL Procedures (CRUD-style stored procedures)
-  * Data (Insert statements containing the table data ñ the first 200 rows of the table are read)
+  * Data (Insert statements containing the table data ‚Äì the first 200 rows of the table are read)
 * For C# code, enter namespace (should be a valid .Net namespace)
 * For C# code, check if you want to read stored procedures (see below)
 * For C# code, select which type of project (POCO, NHibernate with Hbm, Fluent NHibernate, EF Code First).
-* For SQL, select the SQL dialect. It doesnít have to be the same as the original database (you can read a SQL-Server schema and output to Oracle). Note, SQLite and SQL-Server CE do not have stored procedures.
+* For SQL, select the SQL dialect. It doesn‚Äôt have to be the same as the original database (you can read a SQL-Server schema and output to Oracle). Note, SQLite and SQL-Server CE do not have stored procedures.
 * For SQL stored procedures and Data, select the table you want.  
 
-!(images/codegentable.png)
+![Code Generation for table](images/codegentable.png)
 
-* Click ìGenerateî button. One or more files will be written to your specified file path.
+* Click ‚ÄúGenerate‚Äù button. One or more files will be written to your specified file path.
 
 ## C# code Generation
 
@@ -48,7 +48,7 @@ This writes a C# class for each table, with each column as an automatic property
 
 It also writes mapping in a "mapping" subdirectory for NHibernate (hbm or Fluent) or EF Code First. The mapping is simple, and you probably will want to change this. It's just to get you started. If you don't need ORM mapping, select "Poco" (Plain old CLR objects).
 
-The code generation also writes out simple proxy classes for stored procedures, creating ADO command objects with all the parameters done for you. If you check the ìRead stored proceduresî, it tries to work out the result sets and generates typed result classes. Using a stored procedure can be as simple as:
+The code generation also writes out simple proxy classes for stored procedures, creating ADO command objects with all the parameters done for you. If you check the ‚ÄúRead stored procedures‚Äù, it tries to work out the result sets and generates typed result classes. Using a stored procedure can be as simple as:
 ```c#
 using (var con = new SqlConnection(connectionstring)) {
   var sproc = new SelectProductsForCategory(con);
@@ -60,7 +60,7 @@ It also writes Visual Studio csproj files. For EF Code First (,Net 4 only) there
 
 ## SQL Table DDL
 
-This writes the ìCREATE TABLEî commands in the specified dialect. Constraints are also written.
+This writes the ‚ÄúCREATE TABLE‚Äù commands in the specified dialect. Constraints are also written.
 
 It does not write triggers, views or stored procedures.
 
@@ -68,21 +68,21 @@ It is suitable for simple conversion of your database schema onto another platfo
 
 ## SQL Procedures
 
-This writes CRUD-style stored procedures for a specified tableñ select by id, select all, select paged, insert, update and delete.
+This writes CRUD-style stored procedures for a specified table‚Äì select by id, select all, select paged, insert, update and delete.
 
 If you select Oracle dialect, they are all in a package.
 
-Obviously this doesnít apply to SQLite or SqlServer CE, because they doesnít have stored procedures.
+Obviously this doesn‚Äôt apply to SQLite or SqlServer CE, because they doesn‚Äôt have stored procedures.
 
 ## Schema compare
 
-!(images/compare_2.png)
+![Database comparisons](images/compare_2.png)
 
 This compares two schemas- for instance, your development database against a test database.
 
 (If you do schema compare in code, you can de-serialize an old schema to compare against).
 
-From the main screen, click the ìCompareî toolbar icon. Add the second connection string, and click the compare button.
+From the main screen, click the ‚ÄúCompare‚Äù toolbar icon. Add the second connection string, and click the compare button.
 
 If differences are found, the migration script is shown in a window. You can save the script to a file, or copy it to paste into your database admin UI.
 
