@@ -26,4 +26,4 @@ We now support SqlServer, SqlServerCe, Sqlite, PostgreSql, MySql and Oracle in .
 
 If there is demand for other databases in .netStandard, create an issue: https://github.com/martinjw/dbschemareader/issues 
 
-Most of the other features are available- Sql generation, migrations, schema comparisons, and code generation. The only feature not supported is data reading/writing, which will have to wait for a fuller featured .net Core ADO.
+Most of the other features are available- Sql generation, migrations, schema comparisons, and code generation. [[Procedure ResultSets]] are only available in Core 2.0 (and the database provider is netstandard 2.0). The only feature not supported is data reading/writing, which will have to wait for a fuller featured .net Core ADO.

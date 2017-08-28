@@ -8,6 +8,16 @@ dbReader.Owner = "dbo";
 var schema = dbReader.ReadAll();
 ```
 
+In .net Core, you must create and manage the connection, but otherwise the Read methods are identical:
+```c#
+using (var connection = new SqlConnection("Data Source=.\SQLEXPRESS;Integrated Security=true;Initial Catalog=Northwind"))
+{
+    var dr = new DatabaseSchemaReader.DatabaseReader(connection);
+    var schema = dr.ReadAll();
+    //do something with your schema - see other pages in the wiki!
+}
+```
+
 But some databases have thousands of tables. Loading all that takes time, and a significant amount of memory. The DatabaseSchemaReader allows you to read specific parts of the schema, although you will lose some of the cross-references in the schema model.
 
 ## CancellationTokens and events

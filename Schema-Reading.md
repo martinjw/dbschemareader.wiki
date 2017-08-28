@@ -6,11 +6,21 @@ To read a database schema you need a valid connection string and ADO provider (e
 const string providername = "System.Data.SqlClient";
 const string connectionString = @"Data Source=.\SQLEXPRESS;Integrated Security=true;Initial Catalog=Northwind";
 ```
-Then load the schema (this will take a little time on moderate to large database structures)
+Then load the schema (this will take a little time on moderate to large database structures). For the full .net framework, use this:
 ```c#
 var dbReader = new DatabaseReader(connectionString, providername);
 var schema = dbReader.ReadAll();
 ```
+For .net Core, you must create and manage the connection, but otherwise the Read methods are identical:
+```c#
+using (var connection = new SqlConnection("Data Source=.\SQLEXPRESS;Integrated Security=true;Initial Catalog=Northwind"))
+{
+    var dr = new DatabaseSchemaReader.DatabaseReader(connection);
+    var schema = dr.ReadAll();
+    //do something with your schema - see other pages in the wiki!
+}
+```
+
 The DatabaseSchema object has a collection of tables, views, stored procedures, functions, packages and datatypes. Tables and views have columns, with their datatypes.
 
 Unlike the GetSchema method, there are no datatables, and the structure is identical for all providers.

@@ -9,7 +9,7 @@ This is an adapter which loads those collections into simple collections of plai
 
 There is a very simple UI and the tests show how to use the class library. 
 
-It is not optimized or particularly well designed code. It was originally written in 2005, just after .Net 2.0 came out. It has been updated to .net 3.5 (although you can see the .net 2 vintage of much of it), and the project files are VS 2008 and VS 2010. 
+It is not optimized or particularly well designed code. It was originally written in 2005, just after .Net 2.0 came out. It has been updated to .net 3.5 (although you can see the .net 2 vintage of much of it). The project files are VS 2015 and VS 2017 (update 3 for NetStandard 2.0). 
 
 Over the years I've used it for code generation of data access code, and for conversions between database platforms. Some of the latter code is included, but there are better solutions for data access code gen (you could still use this library to get the schema data and then use that within T4 templating, for instance).
 
@@ -20,10 +20,20 @@ const string connectionString = @"Data Source=.\SQLEXPRESS;Integrated Security=t
 ```
  
 
-Then load the schema (this will take a little time on moderate to large database structures)
+Then load the schema (this will take a little time on moderate to large database structures). In the full .net framework, use this:
 ```c#
 var dbReader = new DatabaseReader(connectionString, providername);
 var schema = dbReader.ReadAll();
+```
+
+In .net Core, use this:
+```c#
+using (var connection = new SqlConnection("Data Source=.\SQLEXPRESS;Integrated Security=true;Initial Catalog=Northwind"))
+{
+    var dr = new DatabaseSchemaReader.DatabaseReader(connection);
+    var schema = dr.ReadAll();
+    //do something with your schema - see other pages in the wiki!
+}
 ```
  
 The DatabaseSchema object has a collection of tables, views, stored procedures, functions, packages and datatypes. Tables and views have columns, with their datatypes.
