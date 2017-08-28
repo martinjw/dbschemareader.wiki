@@ -114,9 +114,11 @@ See [[EF Code First]]
 
 ## Stored procedures
 
+See [[Procedure ResultSets]] 
+
 There may also be a subdirectory called "procedures" which contains classes to call stored procedures.
 
-There is an additional step to gather the result-set schemas from stored procedures. (This uses the DbDataAdaptor.FillSchema method, executing each stored procedure. It's all within a transaction, so it should be safe). Here's the full procedure.
+There is an additional step to gather the result-set schemas from stored procedures. (This uses the DbDataAdaptor.FillSchema method, executing each stored procedure. It's all within a transaction, so it should be safe). Here's the full procedure. The API is a little different in .net Core- see [[Procedure ResultSets]].
 
 ```c#
 //as we've seen before

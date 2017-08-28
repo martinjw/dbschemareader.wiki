@@ -28,6 +28,7 @@ This is intended to be a tool for developers who use simple persistence database
 * [[Database Migrations]] - generating scripts to migrate database schemas
 * [[Writing Data]] - creating a script of SQL "INSERT"s
 * [[Procedure ResultSets]] - reading the output of stored procedures
+* [[Data Reading]] - reading data
 * [[netcore]] - using with .net Core
 
 ## UI
