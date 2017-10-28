@@ -1,6 +1,6 @@
 Most database management tools can run a query and output it as CSV or text. But sometimes you want SQL "INSERT" statements in a script which you can run to initialize a database.
 
-The following only works in full .net framework (3.5, 4.0, 4.5+). It doesn't work in .net Core/ netstandard1.6 because there are no DataTables. netStandard 2.0 will restore DataTables, so it this functionality will be available then.  
+The following works in full .net framework (3.5, 4.0, 4.5+) and netStandard 2.0. It doesn't work in netstandard1.6 because there are no DataTables. 
 
 ## Load the database schema
 ```c#
