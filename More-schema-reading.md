@@ -77,6 +77,7 @@ If you know the name of a table, you can load only that table. Some reference pr
 
 ```c#
 //load a single table
+dbReader.DataTypes(); //load the datatypes - not required, but assigns column.DataType property
 var products = dbReader.Table("Products");
 Console.WriteLine(products.Columns.Count); //all the columns are there
 Console.WriteLine(products.PrimaryKeyColumn.Name); //the primary key column
@@ -89,6 +90,8 @@ Console.WriteLine(categoryId.IsForeignKey == true); //shows true
 Console.WriteLine(categoryId.ForeignKeyTableName); //shows "Categories"
 Console.WriteLine(categoryId.ForeignKeyTable); //is null, because we haven't loaded it yet
 ```
+Note the reader.DataTypes() call is optional. If called, it allows the column.DataType property to be assigned.
+
 ## Reading incrementally
 
 The TableList() method gives a list of tables with only the name. There are no columns or constraints, so it is fast and efficient. 
