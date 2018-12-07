@@ -126,5 +126,12 @@ var products = dbReader.Table("Products");
 //now columns has a .DataType property
 ```
 
- 
+## Command Timeout
 
+With large databases with thousands of tables and columns, you may have ADO command timeouts. You can read incrementally (see above), or, from v2.7.0, you can increase the default command timeout (normally 30 seconds). It sets the IDbCommand.CommandTimeout (https://docs.microsoft.com/en-us/dotnet/api/system.data.idbcommand.commandtimeout) of every command it uses.
+```c#
+var dbReader = new DatabaseReader(dbConnection);
+dbReader.Owner = "dbo";
+dbReader.CommandTimeout = 0; //The time in seconds to wait for the command to execute.
+var schema = dbReader.ReadAll();
+```
