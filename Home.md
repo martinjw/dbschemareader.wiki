@@ -29,7 +29,8 @@ This is intended to be a tool for developers who use simple persistence database
 * [[Writing Data]] - creating a script of SQL "INSERT"s
 * [[Procedure ResultSets]] - reading the output of stored procedures
 * [[Data Reading]] - reading data
-* [[netcore]] - using with .net Core
+* [[netcore]] - using with .net Core/Net 6+
+* [[UDTs]] - user defined types/tables
 
 ## UI
 
