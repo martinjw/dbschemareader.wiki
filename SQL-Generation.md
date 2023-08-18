@@ -84,7 +84,16 @@ ALTER TABLE "Categories" ADD CONSTRAINT "PK_Categories" PRIMARY KEY ("CategoryID
 ```
 The DatabaseSchemaReader may miss some advanced information about the table definition, for instance security or specific datatypes.
 
- 
+From 2.8.2 you can change the DDL with UseGranularBatching. In SqlServer, statements can be terminated with semi-colon, or with a batching statement, "GO". If you use a sql database project (sqlproj), and want to turn the script into a dacpac, you need the GO after every statement.
+```c#
+var ddlGeneratorFactory = new DdlGeneratorFactory(SqlType.SqlServer);
+//standard. For SqlServer, statements end with semicolon, with GO when required
+var ddl = ddlGeneratorFactory.AllTablesGenerator(schema).Write();
+
+//for SqlServer, a "GO" after every statement
+ ddlGeneratorFactory.UseGranularBatching = true;
+ var dllWithBatching = ddlGeneratorFactory.AllTablesGenerator(schema).Write();
+```
 
 ## Migrations
 
