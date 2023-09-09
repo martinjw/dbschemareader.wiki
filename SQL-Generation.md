@@ -3,7 +3,7 @@ The DatabaseSchemaReader can turn its model back into SQL.
 You must supply an output SqlType- although it can read more databases, only the most common databases are supported for output.
 These are: SqlServer, Oracle, MySql, SQLite, SqlServerCe, PostgreSql and DB2.
 
-From 2.9.0 (September 2023), there are extensions that make sql generation easier. See below.
+From 2.9.0 (September 2023), there are extensions that make sql generation easier. [See below](#tosql-extensions)
 
 The SqlWriter will generate simple SQL queries and insert/updates.
 ```c#
