@@ -1,17 +1,6 @@
 # Schema Reading
 
-To read a database schema you need a valid connection string and ADO provider (e.g. System.Data.SqlClient or System.Data.OracleClient).
-
-```c#
-const string providername = "System.Data.SqlClient";
-const string connectionString = @"Data Source=.\SQLEXPRESS;Integrated Security=true;Initial Catalog=Northwind";
-```
-Then load the schema (this will take a little time on moderate to large database structures). For the full .net framework, use this:
-```c#
-var dbReader = new DatabaseReader(connectionString, providername);
-var schema = dbReader.ReadAll();
-```
-For .net Core, you must create and manage the connection, but otherwise the Read methods are identical:
+For .net Core, you must create and manage the database connection:
 ```c#
 using (var connection = new SqlConnection("Data Source=.\SQLEXPRESS;Integrated Security=true;Initial Catalog=Northwind"))
 {
@@ -20,10 +9,25 @@ using (var connection = new SqlConnection("Data Source=.\SQLEXPRESS;Integrated S
     //do something with your schema - see other pages in the wiki!
 }
 ```
-
+The schema load will take a little time on moderate to large database structures.
+ 
 The DatabaseSchema object has a collection of tables, views, stored procedures, functions, packages and datatypes. Tables and views have columns, with their datatypes.
 
-Unlike the GetSchema method, there are no datatables, and the structure is identical for all providers.
+## .Net Framework
+
+To read a database schema you need a valid connection string and ADO provider (e.g. System.Data.SqlClient or System.Data.OracleClient).
+
+```c#
+const string providername = "System.Data.SqlClient";
+const string connectionString = @"Data Source=.\SQLEXPRESS;Integrated Security=true;Initial Catalog=Northwind";
+```
+For the full .net framework, use this:
+```c#
+var dbReader = new DatabaseReader(connectionString, providername);
+var schema = dbReader.ReadAll();
+```
+
+The .net framework GetSchema method returns datatables with unique structures. For DatabaseReader, there are no datatables, and the structure is identical for all providers.
 
 ## Oracle and Schema/Owner
 
@@ -109,7 +113,7 @@ If the provider isn't installed, you do need to reference the provider dll, and 
 </configuration>
 ```
 
-## Programmatic provider references
+## Programmatic provider references (.net framework)
 
 You can add the reference dynamically, without config. There is a static class called FactoryTools which allows you to "inject" a reference to a DbProviderFactory (as from v1.5, March 2016).
 
